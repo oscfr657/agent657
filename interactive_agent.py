@@ -22,12 +22,20 @@ from video_create_tools import (
     improve_prompt_with_ollama,
 )
 
+from wikipedia_tools import (
+    answer_from_wikipedia,
+    read_wikipedia_article,
+    search_wikipedia,
+)
 
 TOOLS = {
     "list_workspace_files": list_workspace_files,
     "read_text_file": read_text_file,
     "list_media_and_json_files": list_media_and_json_files,
     "read_json_file": read_json_file,
+    "search_wikipedia": search_wikipedia,
+    "read_wikipedia_article": read_wikipedia_article,
+    "answer_from_wikipedia": answer_from_wikipedia,
     "transcribe_audio_to_text": transcribe_audio_to_text,
     "concat_clips_ffmpeg": concat_clips_ffmpeg,
     "upscale_video_realesrgan_1080p": upscale_video_realesrgan_1080p,
