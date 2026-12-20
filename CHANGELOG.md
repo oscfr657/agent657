@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `requirements.txt` defining core Python dependencies (including `av<19` for `faster-whisper` compatibility).
+- `scripts/setup_env.sh` to generate `.env` presets (`steam_deck`, `steam_machine`, `dell_xps`), optionally set up `.venv` and install dependencies, and run verification.
+- `scripts/doctor.py` to check external binaries (`ffmpeg`, `ollama`, `aplay`), Python imports, PyAV version compatibility, local model weights, Ollama API reachability, audio input devices, workspace writability, and disk space.
+
+### Changed
+- Reorganized `README.md` with a dedicated Dependencies section (Ollama installation and local model weights), updated Quick Setup and manual setup flows, separate usage guides for CLI and Voice Loop modes, and categorized example prompts.
+
+### Added
 - Interactive CLI agent (`interactive_agent.py`) with Ollama tool calling and history trimming.
 - Voice loop (`voice_loop.py`) with `faster-whisper` STT, Piper TTS, silence/Enter stop, and Enter-to-interrupt playback.
 - Video agent tools (`video_agent_tools.py`) for transcription, FFmpeg concatenation, and tiled RealESRGAN 1080p upscaling.
