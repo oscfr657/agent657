@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `LICENSE.md` specifying the MIT License for the project.
+
+### Added
 - `requirements.txt` defining core Python dependencies (including `av<19` for `faster-whisper` compatibility).
 - `scripts/setup_env.sh` to generate `.env` presets (`steam_deck`, `steam_machine`, `dell_xps`), optionally set up `.venv` and install dependencies, and run verification.
 - `scripts/doctor.py` to check external binaries (`ffmpeg`, `ollama`, `aplay`), Python imports, PyAV version compatibility, local model weights, Ollama API reachability, audio input devices, workspace writability, and disk space.
