@@ -1,0 +1,73 @@
+# =============================================================================
+# Python & Virtual Environments
+# =============================================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# =============================================================================
+# Environment / Hardware-Specific Configs
+# =============================================================================
+.env
+.env.*
+# Keep an example template tracked if you add one:
+!.env.example
+!.env.steam_deck
+!.env.steam_machine
+!.env.dell_xps_13_9360
+
+# =============================================================================
+# Local AI Models & Weights (Large Binaries)
+# =============================================================================
+models/
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.onnx.json
+*.bin
+*.gguf
+
+# =============================================================================
+# Generated Media, Audio & Temp Outputs
+# =============================================================================
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+agent_concat_*/
+agent_upscale_*/
+tmp/
+*.tmp
+
+# =============================================================================
+# Generated Transcriptions & Logs
+# =============================================================================
+*.log
+# Uncomment if you don't want to commit exported transcripts or prompt JSONs:
+# *.txt
+# transition_prompts.json
+
+# =============================================================================
+# OS & Editor Files
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
