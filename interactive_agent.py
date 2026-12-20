@@ -28,6 +28,11 @@ from wikipedia_tools import (
     search_wikipedia,
 )
 
+from calendar_tools import (
+    read_ics_events,
+    summarize_ics_next_week,
+)
+
 TOOLS = {
     "list_workspace_files": list_workspace_files,
     "read_text_file": read_text_file,
@@ -36,6 +41,8 @@ TOOLS = {
     "search_wikipedia": search_wikipedia,
     "read_wikipedia_article": read_wikipedia_article,
     "answer_from_wikipedia": answer_from_wikipedia,
+    "read_ics_events": read_ics_events,
+    "summarize_ics_next_week": summarize_ics_next_week,
     "transcribe_audio_to_text": transcribe_audio_to_text,
     "concat_clips_ffmpeg": concat_clips_ffmpeg,
     "upscale_video_realesrgan_1080p": upscale_video_realesrgan_1080p,
@@ -65,17 +72,7 @@ def run_turn(
         response = chat(
             model=model,
             messages=trim_history(messages),
-            tools=[
-                list_workspace_files,
-                read_text_file,
-                list_media_and_json_files,
-                read_json_file,
-                transcribe_audio_to_text,
-                concat_clips_ffmpeg,
-                upscale_video_realesrgan_1080p,
-                improve_prompt_with_ollama,
-                generate_video_with_wan,
-            ],
+            tools=list(TOOLS.values()),
             options={"num_ctx": OLLAMA_NUM_CTX},
         )
         messages.append(response.message)

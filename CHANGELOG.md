@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `calendar_tools.py` adding `read_ics_events` and `summarize_ics_next_week` to read local workspace or remote `.ics` calendars, expand recurring events, and generate grounded weekly summaries with Ollama.
+
+### Added
 - `wikipedia_tools.py` adding `search_wikipedia`, `read_wikipedia_article`, and `answer_from_wikipedia` for grounded Wikipedia lookups and Ollama-backed Q&A with source URLs.
 
 ### Added

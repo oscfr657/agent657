@@ -20,3 +20,7 @@ accelerate>=0.34.0
 imageio>=2.34.0
 imageio-ffmpeg>=0.5.1
 spandrel>=0.4.0
+
+# Calendar / ICS parsing & recurrence expansion
+icalendar>=7.3.3
+recurring-ical-events>=3.10.3

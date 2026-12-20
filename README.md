@@ -10,6 +10,7 @@ A local, hardware-agnostic voice and video AI agent framework designed to run of
 * `video_create_tools.py` — Tools for Ollama prompt expansion (`improve_prompt_with_ollama`) and Wan 2.1 video generation (`generate_video_with_wan`).
 * `utils.py` — `.env` loader (`python-dotenv`), workspace path safety, and Ollama model unloading helpers.
 * `wikipedia_tools.py` — Wikipedia search, article extract reader, and Ollama-grounded fact-answering tools.
+* `calendar_tools.py` — ICS calendar reader and Ollama-grounded weekly schedule summarizer.
 * `requirements.txt` — Core Python dependencies (including `av<19` for `faster-whisper` compatibility).
 * `scripts/setup_env.sh` — Hardware preset generator (`.env`), optional `.venv` installer, and post-setup doctor runner.
 * `scripts/doctor.py` — Readiness check for binaries, Python packages, models, Ollama reachability, audio devices, and disk space.
@@ -131,6 +132,10 @@ python3 voice_loop.py
 ### Wikipedia Fact-Answering (Optional Online Tool):
 * *"Search Wikipedia for 'SteamOS' and summarize the main article."*
 * *"Answer from Wikipedia: When was the Dell XPS 13 9360 released?"*
+
+### Calendar Summaries (Optional Online/Local Tool)
+* *"Summarize my next week from schedule.ics."*
+* *"Read this calendar URL and list all events for the next 7 days in `Europe/Stockholm`."*
 
 ### Speech-to-Text (Audio/Video Transcription)
 * *"Transcribe `voice_note.wav` to text in English."*
