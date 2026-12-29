@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `skill_tools.py` adding `load_skill(name)` to load read-only skill instructions from `skills/<name>/SKILL.md` with frontmatter stripping and path-traversal protection.
+
+### Added
 - `calendar_tools.py` adding `read_ics_events` and `summarize_ics_next_week` to read local workspace or remote `.ics` calendars, expand recurring events, and generate grounded weekly summaries with Ollama.
 
 ### Added

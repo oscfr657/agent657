@@ -12,6 +12,9 @@ from utils import (
     read_json_file,
     read_text_file,
 )
+
+from skill_tools import load_skill
+
 from video_agent_tools import (
     concat_clips_ffmpeg,
     transcribe_audio_to_text,
@@ -34,6 +37,7 @@ from calendar_tools import (
 )
 
 TOOLS = {
+    "load_skill": load_skill,
     "list_workspace_files": list_workspace_files,
     "read_text_file": read_text_file,
     "list_media_and_json_files": list_media_and_json_files,

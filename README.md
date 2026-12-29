@@ -9,6 +9,7 @@ A local, hardware-agnostic voice and video AI agent framework designed to run of
 * `video_agent_tools.py` — Tools for audio/video transcription, FFmpeg concatenation, and tiled RealESRGAN 1080p upscaling.
 * `video_create_tools.py` — Tools for Ollama prompt expansion (`improve_prompt_with_ollama`) and Wan 2.1 video generation (`generate_video_with_wan`).
 * `utils.py` — `.env` loader (`python-dotenv`), workspace path safety, and Ollama model unloading helpers.
+* `skill_tools.py` — Read-only skill loader (`load_skill`) for on-demand `SKILL.md` instructions.
 * `wikipedia_tools.py` — Wikipedia search, article extract reader, and Ollama-grounded fact-answering tools.
 * `calendar_tools.py` — ICS calendar reader and Ollama-grounded weekly schedule summarizer.
 * `requirements.txt` — Core Python dependencies (including `av<19` for `faster-whisper` compatibility).
