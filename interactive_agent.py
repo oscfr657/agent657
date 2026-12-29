@@ -25,6 +25,11 @@ from video_create_tools import (
     improve_prompt_with_ollama,
 )
 
+from gif_tools import (
+    create_gif_from_images,
+    create_gif_from_image_description,
+)
+
 from wikipedia_tools import (
     answer_from_wikipedia,
     read_wikipedia_article,
@@ -52,6 +57,8 @@ TOOLS = {
     "upscale_video_realesrgan_1080p": upscale_video_realesrgan_1080p,
     "improve_prompt_with_ollama": improve_prompt_with_ollama,
     "generate_video_with_wan": generate_video_with_wan,
+    "create_gif_from_images": create_gif_from_images,
+    "create_gif_from_image_description": create_gif_from_image_description,
 }
 
 

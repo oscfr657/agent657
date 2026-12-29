@@ -8,6 +8,9 @@ A local, hardware-agnostic voice and video AI agent framework designed to run of
 * `voice_loop.py` — Local voice loop with silence/Enter recording, `faster-whisper` STT, Piper TTS, and Enter-to-interrupt playback.
 * `video_agent_tools.py` — Tools for audio/video transcription, FFmpeg concatenation, and tiled RealESRGAN 1080p upscaling.
 * `video_create_tools.py` — Tools for Ollama prompt expansion (`improve_prompt_with_ollama`) and Wan 2.1 video generation (`generate_video_with_wan`).
+* `gif_tools.py` — Animated GIF generation from image sequences or prompt-driven Wan/Pillow motion
+* `skills/image-to-gif/SKILL.md` — Workflow skill for multi-image GIF creation
+* `skills/image-description-to-gif/SKILL.md` — Workflow skill for description-driven GIF animation
 * `utils.py` — `.env` loader (`python-dotenv`), workspace path safety, and Ollama model unloading helpers.
 * `skill_tools.py` — Read-only skill loader (`load_skill`) for on-demand `SKILL.md` instructions.
 * `wikipedia_tools.py` — Wikipedia search, article extract reader, and Ollama-grounded fact-answering tools.
@@ -153,3 +156,8 @@ python3 voice_loop.py
 * *"Merge `clip1.mp4`, `clip2.mp4`, and `clip3.mp4` at 16 fps as `story.mp4`."*
 * *"Upscale `merged.mp4` to 1080p and save it as `merged_1080p.mp4`."*
 * *"List the mp4 files first, then upscale the newest test clip to 1080p with a tile size of 192."*
+
+## Animated GIF Generation
+* *"Use the `image-to-gif` skill to combine `frame_01.png`, `frame_02.png`, and `frame_03.png` into `preview.gif` at 120ms per frame."*
+* *"Animate `hero.png` into `hero_wave.gif` using `create_gif_from_image_description` with the description 'gentle breeze swaying the trees, cinematic lighting' at 12 fps and 512px max width."*
+* *"Load `image-description-to-gif` and create a looping `logo_pulse.gif` from `logo.png` using the `pillow` backend."*

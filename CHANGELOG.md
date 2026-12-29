@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `gif_tools.py` adding `create_gif_from_images` and `create_gif_from_image_description` (integrating `generate_video_with_wan` + `ffmpeg` palette conversion with a Pillow fallback).
+- `skills/image-to-gif/SKILL.md` guiding frame ordering, timing, dimensions, and backend selection for multi-image GIFs.
+- `skills/image-description-to-gif/SKILL.md` guiding motion prompts and settings for animating a single workspace image into a GIF.
+
+### Added
 - `skill_tools.py` adding `load_skill(name)` to load read-only skill instructions from `skills/<name>/SKILL.md` with frontmatter stripping and path-traversal protection.
 
 ### Added
