@@ -7,7 +7,7 @@ A local, hardware-agnostic voice and video AI agent framework designed to run of
 * `interactive_agent.py` — Interactive CLI agent with Ollama tool calling and RAM-friendly history trimming.
 * `voice_loop.py` — Local voice loop with silence/Enter recording, `faster-whisper` STT, Piper TTS, and Enter-to-interrupt playback.
 * `video_agent_tools.py` — Tools for audio/video transcription, FFmpeg concatenation, and tiled RealESRGAN 1080p upscaling.
-* `video_create_tools.py` — Tools for Ollama prompt expansion (`improve_prompt_with_ollama`) and Wan 2.1 video generation (`generate_video_with_wan`).
+* `video_create_tools.py` — Wan 2.1 text-to-video (`generate_video_with_wan`) and image-to-video (`generate_video_with_wan_from_image`) generation tools.
 * `gif_tools.py` — Animated GIF creation from images, prompt-driven Wan/Pillow motion, and GIF concatenation (`concat_gifs`).
 * `skills/image-to-gif/SKILL.md` — Workflow skill for multi-image GIF creation
 * `skills/image-description-to-gif/SKILL.md` — Workflow skill for description-driven GIF animation
@@ -151,6 +151,7 @@ python3 voice_loop.py
 * *"Improve this video idea: A red fox sneaking through a snowy pine forest at dawn."*
 * *"Generate a short video from the prompt 'A red fox walking slowly through a snowy pine forest at dawn, warm sunrise light filtering through tall trees, gentle tracking camera' and save it as `fox.mp4`."*
 * *"First improve the idea 'waves crashing on a rocky shore at sunset', then generate a Wan 2.1 video saved as `waves.mp4`."*
+* *"Use `generate_video_with_wan_from_image` to animate `hero.png` into `hero_clip.mp4` with the prompt 'gentle wind moving through the hair, subtle camera push in'."*
 
 ### Video Processing (FFmpeg & RealESRGAN)
 * *"Concatenate `segment_00.mp4` and `segment_01.mp4` into `merged.mp4`."*
@@ -162,4 +163,5 @@ python3 voice_loop.py
 * *"Use the `image-to-gif` skill to combine `frame_01.png`, `frame_02.png`, and `frame_03.png` into `preview.gif` at 120ms per frame."*
 * *"Animate `hero.png` into `hero_wave.gif` using `create_gif_from_image_description` with the description 'gentle breeze swaying the trees, cinematic lighting' at 12 fps and 512px max width."*
 * *"Load `image-description-to-gif` and create a looping `logo_pulse.gif` from `logo.png` using the `pillow` backend."*
+* *"Animate `hero.png` into `hero_pan.gif` using `create_gif_from_image_description` with `backend=\"pillow\"`, a slow pan right, 16 frames, and 100ms per frame."*
 * *"Use the `concat-gifs` skill to combine `intro.gif`, `demo.gif`, and `outro.gif` into `full_demo.gif` at 512px max width."*

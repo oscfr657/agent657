@@ -22,6 +22,7 @@ from video_agent_tools import (
 )
 from video_create_tools import (
     generate_video_with_wan,
+    generate_video_with_wan_from_image,
     improve_prompt_with_ollama,
 )
 
@@ -58,6 +59,7 @@ TOOLS = {
     "upscale_video_realesrgan_1080p": upscale_video_realesrgan_1080p,
     "improve_prompt_with_ollama": improve_prompt_with_ollama,
     "generate_video_with_wan": generate_video_with_wan,
+    "generate_video_with_wan_from_image": generate_video_with_wan_from_image,
     "create_gif_from_images": create_gif_from_images,
     "create_gif_from_image_description": create_gif_from_image_description,
     "concat_gifs": concat_gifs,

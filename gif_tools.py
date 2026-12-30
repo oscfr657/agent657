@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 from utils import WORK_DIR
-from video_create_tools import generate_video_with_wan
+from video_create_tools import generate_video_with_wan_from_image
 
 SUPPORTED_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif"}
 SUPPORTED_VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".webm", ".avi"}
@@ -404,14 +404,14 @@ def create_gif_from_image_description(
     # Attempt Wan image-to-video + ffmpeg GIF conversion first when backend is 'wan' or 'auto'
     if chosen in {"auto", "wan"}:
         try:
-            wan_result = generate_video_with_wan(
+            wan_result = generate_video_with_wan_from_image(
                 prompt=desc,
                 image_path=str(src_path),
                 output_path=str(temp_video),
             )
             video_file = _extract_video_path_from_result(wan_result, temp_video)
             if video_file is None:
-                raise RuntimeError(f"generate_video_with_wan did not produce a video file: {wan_result}")
+                raise RuntimeError(f"generate_video_with_wan_from_image did not produce a video file: {wan_result}")
 
             _convert_video_to_gif_ffmpeg(
                 video_path=video_file,

@@ -81,6 +81,9 @@ TTS_MAX_CHARS = _get_int("TTS_MAX_CHARS", 500)
 
 # --- Video Generation ---
 DEFAULT_WAN_MODEL_ID = os.getenv("WAN_MODEL_ID", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers").strip()
+DEFAULT_WAN_I2V_MODEL_ID = os.getenv(
+    "WAN_I2V_MODEL_ID", "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers"
+)
 
 # --- Video Upscaling & FFmpeg ---
 TORCH_DEVICE = os.getenv("TORCH_DEVICE", "cpu").strip()

@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `generate_video_with_wan_from_image` in `video_create_tools.py` using `WanImageToVideoPipeline` and `DEFAULT_WAN_I2V_MODEL_ID` (`WAN_I2V_MODEL_ID` in `.env`) to animate a starting image inside `WORK_DIR`, while keeping the original text-to-video `generate_video_with_wan` unchanged.
+- Documented `backend="pillow"` in `create_gif_from_image_description` for fast, low-memory deterministic GIF motion (zoom, pan, pulse, sway) without requiring Wan or heavy GPU/RAM budgets.
+
+### Added
 - `concat_gifs` in `gif_tools.py` to join two or more animated GIFs inside `WORK_DIR` into one GIF using Pillow (default) or `ffmpeg`.
 - `skills/concat-gifs/SKILL.md` guiding frame ordering, output width, looping, and backend selection when concatenating GIFs.
 
