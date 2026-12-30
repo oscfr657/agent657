@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `concat_gifs` in `gif_tools.py` to join two or more animated GIFs inside `WORK_DIR` into one GIF using Pillow (default) or `ffmpeg`.
+- `skills/concat-gifs/SKILL.md` guiding frame ordering, output width, looping, and backend selection when concatenating GIFs.
+
+### Added
 - `gif_tools.py` adding `create_gif_from_images` and `create_gif_from_image_description` (integrating `generate_video_with_wan` + `ffmpeg` palette conversion with a Pillow fallback).
 - `skills/image-to-gif/SKILL.md` guiding frame ordering, timing, dimensions, and backend selection for multi-image GIFs.
 - `skills/image-description-to-gif/SKILL.md` guiding motion prompts and settings for animating a single workspace image into a GIF.

@@ -26,6 +26,7 @@ from video_create_tools import (
 )
 
 from gif_tools import (
+    concat_gifs,
     create_gif_from_images,
     create_gif_from_image_description,
 )
@@ -59,6 +60,7 @@ TOOLS = {
     "generate_video_with_wan": generate_video_with_wan,
     "create_gif_from_images": create_gif_from_images,
     "create_gif_from_image_description": create_gif_from_image_description,
+    "concat_gifs": concat_gifs,
 }
 
 

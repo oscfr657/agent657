@@ -455,3 +455,167 @@ def create_gif_from_image_description(
         f"Created GIF: {rel_out} ({ow}x{oh}px, {frame_count} frames, "
         f"{duration_ms}ms/frame, motion={motion}, {size_kb:.1f} KB, backend=pillow)"
     )
+
+
+def _concat_gifs_with_pillow(
+    gif_paths: list[Path],
+    output_file: Path,
+    max_width: int,
+    loop: int,
+    default_duration_ms: int = 100,
+) -> tuple[int, int, int]:
+    """Concatenates multiple GIFs into one using Pillow while preserving per-frame durations."""
+    from PIL import Image, ImageSequence
+
+    all_frames: list[Image.Image] = []
+    all_durations: list[int] = []
+    target_size: tuple[int, int] | None = None
+
+    for gp in gif_paths:
+        with Image.open(gp) as img:
+            for frame in ImageSequence.Iterator(img):
+                rgba = frame.convert("RGBA")
+                if target_size is None:
+                    w, h = rgba.size
+                    if max_width > 0 and w > max_width:
+                        scale = max_width / float(w)
+                        target_size = (max_width, max(1, int(round(h * scale))))
+                    else:
+                        target_size = (w, h)
+                if rgba.size != target_size:
+                    rgba = rgba.resize(target_size, Image.Resampling.LANCZOS)
+
+                bg = Image.new("RGBA", target_size, (255, 255, 255, 255))
+                composited = Image.alpha_composite(bg, rgba).convert("RGB")
+                all_frames.append(composited)
+
+                frame_dur = int(frame.info.get("duration", img.info.get("duration", default_duration_ms)) or default_duration_ms)
+                all_durations.append(max(MIN_DURATION_MS, min(frame_dur, MAX_DURATION_MS)))
+
+    if not all_frames:
+        raise ValueError("No frames could be extracted from the provided GIF files.")
+
+    quantized = [f.quantize(colors=256, method=Image.Quantize.MEDIANCUT) for f in all_frames]
+    quantized[0].save(
+        output_file,
+        format="GIF",
+        save_all=True,
+        append_images=quantized[1:],
+        duration=all_durations,
+        loop=loop,
+        optimize=True,
+        disposal=2,
+    )
+    return target_size[0], target_size[1], len(quantized)
+
+
+def _concat_gifs_with_ffmpeg(
+    gif_paths: list[Path],
+    output_file: Path,
+    max_width: int,
+    loop: int,
+) -> None:
+    """Concatenates multiple GIFs into one using ffmpeg concat demuxer + palettegen/paletteuse."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg is not installed or not on PATH.")
+
+    concat_file = output_file.parent / f".{output_file.stem}_gifs.txt"
+    try:
+        lines = []
+        for gp in gif_paths:
+            escaped = str(gp).replace("'", "'\''")
+            lines.append(f"file '{escaped}'")
+        concat_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        scale_filter = f"scale='min({max_width},iw)':-1:flags=lanczos," if max_width > 0 else ""
+        vf = f"{scale_filter}split[s0][s1];[s0]palettegen=max_colors=256[p];[s1][p]paletteuse=dither=bayer"
+
+        cmd = [
+            ffmpeg_bin,
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_file),
+            "-vf",
+            vf,
+            "-loop",
+            str(max(0, int(loop))),
+            str(output_file),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or "").strip()
+            raise RuntimeError(err or f"ffmpeg exited with code {proc.returncode}")
+    finally:
+        if concat_file.exists():
+            concat_file.unlink(missing_ok=True)
+
+
+def concat_gifs(
+    gif_paths: list[str],
+    output_path: str = "combined.gif",
+    max_width: int = 640,
+    loop: int = 0,
+    backend: str = "auto",
+) -> str:
+    """Concatenate multiple animated GIFs inside WORK_DIR into a single GIF.
+
+    Args:
+        gif_paths: Ordered list of .gif file paths inside WORK_DIR (at least 2).
+        output_path: Output .gif filename or relative path inside WORK_DIR.
+        max_width: Maximum output width in pixels; aspect ratio is preserved (default 640).
+        loop: Number of loops (0 means infinite loop).
+        backend: 'auto' (prefers Pillow, falls back to ffmpeg), 'pillow', or 'ffmpeg'.
+    """
+    if not gif_paths or not isinstance(gif_paths, list) or len(gif_paths) < 2:
+        return "Error: Provide at least 2 GIF file paths inside WORK_DIR."
+
+    try:
+        resolved_gifs: list[Path] = []
+        for raw_path in gif_paths:
+            gp = _resolve_workspace_path(str(raw_path), must_exist=True)
+            if gp.suffix.lower() != ".gif":
+                return f"Error: Expected a .gif file, got '{gp.suffix}' for '{raw_path}'."
+            resolved_gifs.append(gp)
+
+        out_file = _normalize_output_gif(output_path)
+    except Exception as exc:
+        return f"Error: {exc}"
+
+    safe_width = max(0, int(max_width))
+    safe_loop = max(0, int(loop))
+    chosen = (backend or "auto").strip().lower()
+
+    if chosen not in {"auto", "pillow", "ffmpeg"}:
+        return f"Error: Unsupported backend '{backend}'. Use 'auto', 'pillow', or 'ffmpeg'."
+
+    used_backend = chosen
+    meta_note = ""
+
+    try:
+        if chosen == "pillow":
+            w, h, total_frames = _concat_gifs_with_pillow(resolved_gifs, out_file, safe_width, safe_loop)
+            meta_note = f"{w}x{h}px, {total_frames} frames, "
+        elif chosen == "ffmpeg":
+            _concat_gifs_with_ffmpeg(resolved_gifs, out_file, safe_width, safe_loop)
+        else:
+            try:
+                w, h, total_frames = _concat_gifs_with_pillow(resolved_gifs, out_file, safe_width, safe_loop)
+                used_backend = "pillow"
+                meta_note = f"{w}x{h}px, {total_frames} frames, "
+            except ImportError:
+                _concat_gifs_with_ffmpeg(resolved_gifs, out_file, safe_width, safe_loop)
+                used_backend = "ffmpeg"
+    except Exception as exc:
+        return f"Error concatenating GIFs ({used_backend}): {exc}"
+
+    size_kb = out_file.stat().st_size / 1024.0
+    rel_out = out_file.relative_to(WORK_DIR.resolve())
+    return (
+        f"Created combined GIF: {rel_out} ({meta_note}{len(resolved_gifs)} input GIFs, "
+        f"{size_kb:.1f} KB, backend={used_backend})"
+    )
